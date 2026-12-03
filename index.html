@@ -3,1727 +3,665 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nabila Bilkis Shova - Portfolio</title>
-  
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    :root {
-      --primary: #667eea;
-      --secondary: #764ba2;
-      --accent: #f093fb;
-      --dark: #2d3748;
-      --light: #f7fafc;
-      --text: #4a5568;
-      --white: #ffffff;
-    }
-    
-    body {
-      font-family: 'Inter', 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: var(--text);
-      font-size: 16px;
-      line-height: 1.36;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: white;
-      position: relative;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-    }
-    
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
-      opacity: 0.3;
-    }
-    
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 800px;
-      padding: 60px 20px 0;
-    }
-    
-    .profile-image {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 5px solid rgba(255,255,255,0.2);
-      margin: 0 auto 30px;
-      display: block;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      transition: transform 0.3s ease;
-    }
-    
-    .profile-image:hover {
-      transform: scale(1.05);
-    }
-    
-    .hero h1 {
-  font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: 3rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      letter-spacing: -0.6px;
-      background: linear-gradient(45deg, #fff, #f093fb);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .hero .subtitle {
-      font-size: 1.15rem;
-      margin-bottom: 22px;
-      opacity: 0.95;
-      font-weight: 300;
-      letter-spacing: 0.2px;
-    }
-    
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-    
-    .contact-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 50%;
-      color: white;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .contact-link::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(45deg, #f093fb, #f5576c);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      border-radius: 50%;
-    }
-    
-    .contact-link:hover::before {
-      opacity: 1;
-    }
-    
-    .contact-link i {
-      position: relative;
-      z-index: 2;
-      transition: transform 0.3s ease;
-    }
-    
-    .contact-link:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-      border-color: rgba(255,255,255,0.4);
-    }
-    
-    .contact-link:hover i {
-      transform: scale(1.1);
-    }
-    
-    .contact-link:nth-child(1):hover {
-      background: linear-gradient(45deg, #ea4335, #fbbc04);
-    }
-    
-    .contact-link:nth-child(2):hover {
-      background: linear-gradient(45deg, #34a853, #4285f4);
-    }
-    
-    .contact-link:nth-child(3):hover {
-      background: linear-gradient(45deg, #0077b5, #00a0dc);
-    }
-    
-    .contact-link:nth-child(4):hover {
-      background: linear-gradient(45deg, #1877f2, #42a5f5);
-    }
-    
-    .contact-link:nth-child(5):hover {
-      background: linear-gradient(45deg, #fd1d1d, #fcb045); /* Instagram-like gradient */
-    }
-    
-    .cta-buttons {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    
-    .btn {
-      padding: 12px 22px;
-      border: none;
-      border-radius: 999px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.22s ease;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-    
-    .btn-primary {
-      background: rgba(255,255,255,0.2);
-      color: white;
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.3);
-    }
-    
-    .btn-primary:hover {
-      background: rgba(255,255,255,0.3);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-    }
-    
-    .btn-secondary {
-      background: linear-gradient(45deg, #f093fb, #f5576c);
-      color: white;
-    }
-    
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(240, 147, 251, 0.4);
-    }
-    
-    /* Side Navigation */
-    .nav-toggle {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 1001;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 12px;
-      color: white;
-      font-size: 1.2rem;
-      padding: 5px 8px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .nav-toggle:hover {
-      background: rgba(255,255,255,0.2);
-      transform: scale(1.05);
-    }
-    
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: -280px;
-      width: 280px;
-      height: 100vh;
-      background: rgba(45, 55, 72, 0.95);
-      backdrop-filter: blur(20px);
-      border-right: 1px solid rgba(255,255,255,0.1);
-      z-index: 1000;
-      transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-sizing: border-box;
-    }
-    
-    .sidebar.active {
-      left: 0;
-    }
-    
-    .sidebar-header {
-      padding: 30px 20px 20px;
-      text-align: center;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      flex-shrink: 0;
-    }
-    
-    .sidebar-profile {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      border: 3px solid rgba(255,255,255,0.2);
-      margin: 0 auto 15px;
-      display: block;
-    }
-    
-    .sidebar-title {
-      color: white;
-      font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    
-    .sidebar-subtitle {
-      color: rgba(255,255,255,0.7);
-      font-size: 0.9rem;
-    }
-    
-    .sidebar-nav {
-      padding: 15px 0;
-      flex: 1;
-      overflow-y: hidden;
-    }
-    
-    /* Hide scrollbars for all browsers */
-    .sidebar::-webkit-scrollbar,
-    .sidebar-nav::-webkit-scrollbar {
-      display: none;
-    }
-    
-    .sidebar,
-    .sidebar-nav {
-      -ms-overflow-style: none;  /* Internet Explorer 10+ */
-      scrollbar-width: none;  /* Firefox */
-    }
-    
-    .sidebar-item {
-      display: block;
-      padding: 10px 16px;
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: all 0.3s ease;
-      border-left: 3px solid transparent;
-      position: relative;
-    }
-    
-    .sidebar-item:hover {
-      background: rgba(255,255,255,0.1);
-      color: white;
-      border-left-color: #f093fb;
-      transform: translateX(5px);
-    }
-    
-    .sidebar-item.active {
-      background: rgba(240, 147, 251, 0.2);
-      color: white;
-      border-left-color: #f093fb;
-      box-shadow: inset 0 0 20px rgba(240, 147, 251, 0.1);
-    }
-    
-    .sidebar-item.active i {
-      background: linear-gradient(45deg, #f093fb, #f5576c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .sidebar-item i {
-      margin-right: 12px;
-      width: 20px;
-      text-align: center;
-    }
-    
-    .sidebar-footer {
-      padding: 20px;
-      flex-shrink: 0;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-    
-    .sidebar-download {
-      width: 100%;
-      background: linear-gradient(45deg, #f093fb, #f5576c);
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 25px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-    
-    .sidebar-download:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(240, 147, 251, 0.4);
-    }
-    
-    /* Main content adjustment */
-    .main-content {
-      transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      margin-left: 0;
-    }
-    
-    .main-content.sidebar-open {
-      margin-left: 280px;
-    }
-    
-    /* Overlay for mobile only */
-    .nav-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(5px);
-      z-index: 999;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-    }
-    
-    .nav-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-    
-    @media (min-width: 769px) {
-      .nav-overlay {
-        display: none !important;
-      }
-    }
-    
-    /* Sections */
-    .section {
-      padding: 30px 16px;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    
-    .section-title {
-  font-family: 'Poppins', 'Inter', sans-serif;
-      text-align: center;
-      font-size: 2.2rem;
-      font-weight: 600;
-      margin-bottom: 42px;
-      color: white;
-      position: relative;
-      letter-spacing: -0.3px;
-    }
-    
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 4px;
-      background: linear-gradient(45deg, #f093fb, #f5576c);
-      border-radius: 2px;
-    }
-    
-    /* Cards */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 20px;
-      margin-bottom: 40px;
-    }
-    
-    .card {
-      background: rgba(255,255,255,0.08);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px;
-      padding: 28px;
-      color: white;
-      transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-      transition: left 0.5s ease;
-    }
-    
-    .card:hover::before {
-      left: 100%;
-    }
-    
-    .card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      border-color: rgba(255,255,255,0.3);
-    }
-    
-    .card-icon {
-      font-size: 3rem;
-      margin-bottom: 20px;
-      background: linear-gradient(45deg, #f093fb, #f5576c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .card h3 {
-  font-family: 'Poppins', 'Inter', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    /* Education list layout */
-    .education-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .education-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      border-radius: 10px;
-      padding: 5px 0;
-    }
-
-    .edu-left {
-      flex: 1 1 auto;
-    }
-
-    .edu-institution {
-      font-weight: 600;
-      color: #ffffff;
-      font-size: 0.95rem;
-    }
-
-    /* degree / program: compact inline layout so duration sits close to the text */
-    .edu-sub {
-      color: rgba(255,255,255,0.92);
-      font-size: 0.92rem;
-      margin-top: 3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px; /* reduce gap to remove excessive spacing */
-    }
-
-    .edu-duration-inline {
-      color: rgba(255,255,255,0.82);
-      font-size: 0.72rem;
-      white-space: nowrap;
-      font-weight: 500;
-      margin-left: 6px;
-      opacity: 0.95;
-    }
-
-    /* Add emoji bullet in front of degree/program lines */
-    .edu-sub::before {
-      content: '🎯 ';
-      display: inline-block;
-      margin-right: 6px;
-      font-size: 0.85rem;
-    }
-
-    .edu-duration {
-      min-width: 120px;
-      text-align: right;
-      color: rgba(255,255,255,0.85);
-      font-size: 0.82rem;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 768px) {
-      .education-item { flex-direction: column; }
-      .edu-duration { text-align: left; min-width: auto; }
-      .edu-sub { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .edu-duration-inline { margin-left: 0; }
-    }
-    
-    .card ul {
-      list-style: none;
-      padding: 0;
-      font-size: 1rem;
-    }
-    
-    .card li {
-      padding: 8px 0;
-      position: relative;
-      padding-left: 25px;
-      font-size: 0.90rem;
-    }
-    
-    .card li::before {
-      content: '✨';
-      position: absolute;
-      left: 0;
-      top: 8px;
-    }
-
-    /* Sliders */
-    .slider-container {
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 20px;
-      padding: 40px;
-      margin-bottom: 60px;
-    }
-    
-    .slider {
-      position: relative;
-      overflow: hidden;
-      border-radius: 15px;
-    }
-    
-    .slider-track {
-      display: flex;
-      transition: transform 0.5s ease;
-    }
-    
-    .slider-item {
-      min-width: 100%;
-      text-align: center;
-      box-sizing: border-box;
-      padding: 10px 20px;
-    }
-    
-    .slider-item img {
-      max-width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-    }
-
-    /* Slide content layout: image + description */
-    .slide-content {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .slide-image {
-      flex: 1 1 50%;
-      max-width: 600px;
-    }
-
-    .slide-desc {
-      flex: 1 1 40%;
-      text-align: left;
-      color: white;
-      font-size: 1rem;
-      line-height: 1.5;
-      padding: 10px 0;
-    }
-
-    .slide-caption {
-      margin-top: 12px;
-      color: #fff;
-      font-weight: 600;
-      opacity: 0.95;
-      text-align: center;
-    }
-
-    /* Prev/Next buttons */
-    .slider-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0,0,0,0.35);
-      border: none;
-      color: white;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-      font-size: 1.2rem;
-    }
-
-    .slider-btn:hover { background: rgba(0,0,0,0.5); }
-
-    .slider-btn.prev { left: 12px; }
-    .slider-btn.next { right: 12px; }
-    
-    .slider-nav {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    
-    .slider-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.3);
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .slider-dot.active {
-      background: #f093fb;
-      transform: scale(1.2);
-    }
-    
-    /* Technical skills badges */
-    .skill-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      justify-content: flex-start;
-    }
-
-    .skill-badge {
-      background: linear-gradient(45deg, #cc93fb, #ae57f5);
-      color: white;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.18);
-      display: inline-block;
-    }
-    
-    /* Contact Section */
-    .contact {
-      text-align: center;
-      background: rgba(255,255,255,0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 20px;
-      padding: 60px 40px;
-      margin-top: 60px;
-    }
-    
-    .contact h3 {
-      font-family: 'Playfair Display', 'Poppins', serif;
-      font-size: 2rem;
-      font-weight: 600;
-      margin-bottom: 30px;
-      color: white;
-    }
-    
-    .contact-info {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
-    }
-    
-    .contact-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: white;
-      font-size: 1.05rem;
-    }
-    
-    .contact-item i {
-      font-size: 1.5rem;
-      background: linear-gradient(45deg, #f093fb, #f5576c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Compact contact variant */
-    .contact-compact {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 18px 20px;
-      border-radius: 12px;
-      /* Make the contact block span the same width as other .section content */
-      width: 100%;
-      max-width: 100%;
-      margin: 0; /* .section already centers content */
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .contact-compact .contact-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .contact-compact .contact-item {
-      font-size: 0.95rem;
-      color: white;
-      gap: 8px;
-    }
-
-    .contact-compact .btn-small {
-      padding: 8px 12px;
-      font-size: 0.9rem;
-      border-radius: 999px;
-    }
-    
-    /* Compact connect form */
-    .connect-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 260px;
-      max-width: 420px;
-    }
-
-    .connect-form input,
-    .connect-form textarea {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.03);
-      color: white;
-      outline: none;
-      font-size: 0.95rem;
-    }
-
-    /* Placeholder color for connect form inputs */
-    .connect-form input::placeholder,
-    .connect-form textarea::placeholder {
-      color: rgba(255,255,255,0.7);
-      opacity: 1; /* ensure consistent opacity across browsers */
-    }
-
-    /* Vendor-prefixed placeholder selectors for wider browser support */
-    .connect-form input:-ms-input-placeholder,
-    .connect-form textarea:-ms-input-placeholder {
-      color: rgba(255,255,255,0.7);
-    }
-    .connect-form input::-ms-input-placeholder,
-    .connect-form textarea::-ms-input-placeholder {
-      color: rgba(255,255,255,0.7);
-    }
-
-    .connect-form textarea { min-height: 80px; resize: vertical; }
-
-    .connect-form .form-row { display: flex; gap: 8px; }
-
-    .connect-form .form-row input { flex: 1; }
-    
-    /* Responsive */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.5rem;
-      }
-      
-      .hero .subtitle {
-        font-size: 1.2rem;
-      }
-      
-      .nav-toggle {
-        top: 20px;
-        left: 20px;
-        padding: 10px 12px;
-        font-size: 1.3rem;
-      }
-      
-      .sidebar {
-        width: 280px;
-      }
-      
-      .main-content.sidebar-open {
-        margin-left: 0; /* Keep overlay behavior on mobile */
-      }
-      
-      .sidebar-header {
-        padding: 25px 15px 15px;
-      }
-      
-      .sidebar-item {
-        padding: 10px 15px;
-      }
-      
-      .sidebar-footer {
-        padding: 15px;
-      }
-      
-      .card-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .contact-links {
-        gap: 12px;
-        margin-bottom: 20px;
-      }
-      .contact-link {
-        width: 38px;
-        height: 38px;
-        font-size: 0.95rem;
-      }
-      
-      .contact-links {
-        gap: 15px;
-        margin-bottom: 30px;
-      }
-      
-      .contact-link {
-        width: 45px;
-        height: 45px;
-        font-size: 1.1rem;
-      }
-      .slide-content { flex-direction: column; }
-      .slide-desc { text-align: center; }
-    }
-    
-    /* Animations */
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Scroll indicator */
-    .scroll-indicator {
-      position: absolute;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: white; 
-      opacity: 0.7;
-      animation: bounce 2s infinite;
-    }
-    
-    @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% {
-        transform: translateX(-50%) translateY(0);
-      }
-      40% {
-        transform: translateX(-50%) translateY(-10px);
-      }
-      60% {
-        transform: translateX(-50%) translateY(-5px);
-      }
-    }
-  </style>
+  <meta name="description" content="Nabila Shova — Data Science, Machine Learning, and Analytics portfolio. MSc Data Science student with a software engineering background." />
+  <meta name="theme-color" content="#070b14" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>Nabila Shova · Data Science Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Navigation Toggle Button -->
-  <button class="nav-toggle" id="navToggle">
-    <i class="fas fa-bars"></i>
-  </button>
+  <div class="atmosphere" aria-hidden="true"></div>
 
-  <!-- Overlay -->
-  <div class="nav-overlay" id="navOverlay"></div>
-
-  <!-- Side Navigation -->
-  <nav class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <img src="assets/profile.jpg" alt="Nabila Bilkis Shova" class="sidebar-profile">
-      <h3 class="sidebar-title">Nabila Bilkis Shova</h3>
-      <p class="sidebar-subtitle">Software Engineer | Data Scientist</p>
-    </div>
-    
-    <div class="sidebar-nav">
-      <a href="#academic" class="sidebar-item">
-        <i class="fas fa-graduation-cap"></i>
-        Academic
-      </a>
-      <a href="#professional" class="sidebar-item">
-        <i class="fas fa-briefcase"></i>
-        Professional Career
-      </a>
-      <a href="#skills" class="sidebar-item">
-        <i class="fas fa-lightbulb"></i>
-        Skills
-      </a>
-      <a href="#certificates" class="sidebar-item">
-        <i class="fas fa-certificate"></i>
-        Certificates
-      </a>
-      <a href="#awards" class="sidebar-item">
-        <i class="fas fa-trophy"></i>
-        Awards
-      </a>
-      <a href="#activities" class="sidebar-item">
-        <i class="fas fa-hands-helping"></i>
-        Extra Curricular Activities
-      </a>
-      <a href="#contact" class="sidebar-item">
-        <i class="fas fa-envelope"></i>
-        Contact
-      </a>
-    </div>
-    
-    <div class="sidebar-footer">
-      <button class="sidebar-download" onclick="downloadCV()">
-        <i class="fas fa-download"></i>
-        Download CV
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">Nabila <span>Shova</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span>
       </button>
+      <nav id="site-menu" class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- Main Content -->
-  <div class="main-content" id="mainContent">
-    <!-- Hero Section -->
-    <section class="hero">
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="assets/profile.jpg" alt="" />
+      </div>
       <div class="hero-content">
-        <img src="assets/profile.jpg" alt="Nabila Bilkis Shova" class="profile-image">
-        <h1>Nabila Bilkis Shova</h1>
-        <p class="subtitle" style="margin-top: -2%;">Software Engineer | Data Scientist | Researcher | Tech Enthusiast</p>
-        <div class="contact-links">
-          <a href="mailto:shovanabila@gmail.com" class="contact-link" title="Email">
-            <i class="fas fa-envelope"></i>
+        <p class="hero-kicker">Data Science · Machine Learning · Analytics</p>
+        <h1 class="hero-brand">Nabila Shova</h1>
+        <p class="hero-headline">Turning data into reliable, decision-ready systems.</p>
+        <p class="hero-intro">
+          MSc Data Science student at South East Technological University with a software engineering background.
+          I build analytics pipelines, applied AI systems, and clear interfaces that make complex data usable.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <a class="btn btn-ghost" href="https://github.com/NabilaShova" target="_blank" rel="noopener noreferrer">View GitHub</a>
+          <a class="btn btn-text" href="#contact">Contact →</a>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">About</span>
+          <h2 class="section-title">Engineer by practice. Data scientist by focus.</h2>
+          <p class="section-copy">
+            I combine production software habits with a growing data science toolkit — from distributed CSV analytics
+            to RAG-powered product support and full-stack admin analytics.
+          </p>
+        </div>
+
+        <div class="about-grid reveal">
+          <div class="about-body">
+            <p>
+              I am currently pursuing an <strong>MSc in Data Science</strong> (2026–2027) at
+              South East Technological University, building on prior degrees in Computer Science &amp; Engineering
+              from East West University (BSc and MSc).
+            </p>
+            <p>
+              My recent work spans fault-tolerant file processing with pandas/numpy and Streamlit dashboards,
+              applied LLM/RAG agents for commerce support, and modern TypeScript applications with admin analytics.
+              Featured projects below map directly to repositories on my GitHub account — including private work
+              that is still linked accurately for recruiters with access.
+            </p>
+            <p>
+              I care about honest portfolio storytelling: technologies listed here appear in real repositories,
+              and research interests are labeled as proposed or ongoing — not as finished products.
+            </p>
+          </div>
+
+          <aside class="about-meta" aria-label="Education and focus">
+            <div class="meta-block">
+              <h3>Education</h3>
+              <ul>
+                <li>
+                  <strong>MSc Data Science</strong><br />
+                  South East Technological University · 2026–2027 · Ongoing
+                </li>
+                <li>
+                  <strong>MSc CSE</strong><br />
+                  East West University · 2022–2023
+                </li>
+                <li>
+                  <strong>BSc CSE</strong><br />
+                  East West University · 2015–2019
+                </li>
+              </ul>
+            </div>
+            <div class="meta-block">
+              <h3>Focus areas</h3>
+              <ul>
+                <li>Analytics engineering &amp; data pipelines</li>
+                <li>Applied AI / RAG systems</li>
+                <li>Dashboarding &amp; product analytics</li>
+                <li>Full-stack systems for data products</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Skills</span>
+          <h2 class="section-title">Technologies evidenced in my repositories</h2>
+          <p class="section-copy">
+            Only stacks that appear in owned project code and configs are listed here.
+          </p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <article class="skill-group">
+            <h3>Data &amp; Analytics</h3>
+            <p>From distributed CSV aggregation and SQL stores</p>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>pandas</li>
+              <li>NumPy</li>
+              <li>SQL</li>
+              <li>SQLAlchemy</li>
+              <li>PostgreSQL</li>
+              <li>MariaDB / MySQL</li>
+              <li>Streamlit</li>
+              <li>Plotly</li>
+            </ul>
+          </article>
+
+          <article class="skill-group">
+            <h3>Applied AI</h3>
+            <p>LLM agents, retrieval, and embeddings in production-shaped apps</p>
+            <ul class="skill-list">
+              <li>OpenAI APIs</li>
+              <li>LangChain</li>
+              <li>LangGraph</li>
+              <li>RAG</li>
+              <li>pgvector</li>
+              <li>FastAPI</li>
+            </ul>
+          </article>
+
+          <article class="skill-group">
+            <h3>Engineering &amp; Delivery</h3>
+            <p>Services, UIs, containers, and CI used across featured repos</p>
+            <ul class="skill-list">
+              <li>PHP</li>
+              <li>Laravel</li>
+              <li>Flask</li>
+              <li>Next.js</li>
+              <li>TypeScript</li>
+              <li>Prisma</li>
+              <li>Tailwind CSS</li>
+              <li>Docker</li>
+              <li>Render</li>
+              <li>pytest</li>
+              <li>GitHub Actions</li>
+              <li>Git</li>
+            </ul>
+          </article>
+        </div>
+        <p class="skills-note reveal">
+          Classical ML libraries (for example TensorFlow or scikit-learn) and BI tools (Power BI / Tableau)
+          are omitted until they are demonstrated in repository artifacts.
+        </p>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Featured Projects</span>
+          <h2 class="section-title">Selected work from existing GitHub repositories</h2>
+          <p class="section-copy">
+            Cards map 1:1 to real repos. Private repositories remain linked by their GitHub URL;
+            visibility is unchanged.
+          </p>
+        </div>
+
+        <div class="project-grid reveal">
+          <a class="project-card" href="#project-blood-network">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z" />
+                  <path d="M12 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-public">Public</span>
+                <span class="badge badge-status">Completed · Aged stack</span>
+              </div>
+            </div>
+            <h3>Blood Network</h3>
+            <p>Early PHP blood-donation network connecting donors and users, with member and admin flows. Contact is manual — no real-time messaging.</p>
+            <div class="card-tech">
+              <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span>
+            </div>
+            <span class="card-cta">View project details →</span>
           </a>
-          <a href="tel:+353 87 003 6531" class="contact-link" title="Phone">
-            <i class="fas fa-phone"></i>
+
+          <a class="project-card" href="#project-fifa2">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3c2.2 2.4 3.5 5.5 3.5 9S14.2 18.6 12 21c-2.2-2.4-3.5-5.5-3.5-9S9.8 5.4 12 3z" />
+                  <path d="M3.5 9.5h17M3.5 14.5h17" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-public">Public</span>
+                <span class="badge badge-status">Completed · Aged Laravel</span>
+              </div>
+            </div>
+            <h3>FIFA World Cup 2018</h3>
+            <p>Laravel learning project around the 2018 World Cup with a sample MySQL database for teams, players, matches, and stadiums.</p>
+            <div class="card-tech">
+              <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Vue</span>
+            </div>
+            <span class="card-cta">View project details →</span>
           </a>
-          <a href="https://linkedin.com/in/nabila-b-shova" class="contact-link" title="LinkedIn" target="_blank">
-            <i class="fab fa-linkedin-in"></i>
+
+          <a class="project-card" href="#project-dfps">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+                  <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-private">Private</span>
+                <span class="badge badge-status">Completed · Needs public demo</span>
+              </div>
+            </div>
+            <h3>Distributed File Processing System</h3>
+            <p>Fault-tolerant distributed CSV processing with coordinator/workers, Galera metadata, and a Streamlit performance dashboard.</p>
+            <div class="card-tech">
+              <span>Python</span><span>pandas</span><span>Flask</span><span>Streamlit</span><span>Plotly</span>
+            </div>
+            <span class="card-cta">View project details →</span>
           </a>
-          <a href="https://facebook.com/nabila.shova" class="contact-link" title="Facebook" target="_blank">
-            <i class="fab fa-facebook-f"></i>
+
+          <a class="project-card" href="#project-skincare">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3v3" />
+                  <path d="M12 18v3" />
+                  <path d="M5 8h14v8H5z" />
+                  <path d="M8 12h.01M12 12h.01M16 12h.01" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-private">Private</span>
+                <span class="badge badge-status">Completed MVP · Deployed</span>
+              </div>
+            </div>
+            <h3>SkinCare AI Agent</h3>
+            <p>Applied AI customer support for Shopify beauty stores — RAG knowledge, LangGraph routing, product recommendations, and admin analytics.</p>
+            <div class="card-tech">
+              <span>FastAPI</span><span>LangGraph</span><span>pgvector</span><span>Next.js</span><span>OpenAI</span>
+            </div>
+            <span class="card-cta">View project details →</span>
           </a>
-          <a href="https://instagram.com/nb.shova" class="contact-link" title="Instagram" target="_blank">
-            <i class="fab fa-instagram"></i>
+
+          <a class="project-card" href="#project-friends">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 7h16v12H4z" />
+                  <path d="M8 7V5a4 4 0 0 1 8 0v2" />
+                  <path d="M9 12h6" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-public">Public</span>
+                <span class="badge badge-status">Completed MVP</span>
+              </div>
+            </div>
+            <h3>FRIENDS Merchandise BD</h3>
+            <p>Full-stack merchandise storefront with admin analytics — revenue charting, AOV, payment split, and top products.</p>
+            <div class="card-tech">
+              <span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span>
+            </div>
+            <span class="card-cta">View project details →</span>
+          </a>
+
+          <a class="project-card" href="#project-next-ventures">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 19V5" />
+                  <path d="M4 19h16" />
+                  <path d="M8 15l3-4 3 2 4-6" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-public">Public</span>
+                <span class="badge badge-status">Work in progress</span>
+              </div>
+            </div>
+            <h3>Next Ventures</h3>
+            <p>SaaS marketing platform with admin analytics and lead tracking. Chat is keyword-based today — not a trained ML backend.</p>
+            <div class="card-tech">
+              <span>Next.js</span><span>Prisma</span><span>PostgreSQL</span><span>TypeScript</span>
+            </div>
+            <span class="card-cta">View project details →</span>
           </a>
         </div>
       </div>
     </section>
 
-  <!-- Academic Section -->
-  <section id="academic" class="section">
-    <h2 class="section-title">Academic Excellence</h2>
-    <div class="card-grid">
-      <div class="card animate-in">
-        <div class="card-icon">
-          <i class="fas fa-graduation-cap"></i>
-        </div>
-        <h3>Education</h3>
-        <ul class="education-list">
-          <li class="education-item">
-            <div class="edu-left">
-              <div class="edu-institution">South East Technological University</div>
-              <div class="edu-sub">MSc. in Data Science <span style="font-style: italic;"></span><span class="edu-duration-inline">2026 — 2027 | Ongoing</span></div>
-              <!-- <div class="edu-sub"><span class="degree-nowrap">Secondary School Certificate- </span> <span style="font-style: italic;">GPA: 5.00/5.00</span><span class="edu-duration-inline">2002 — 2012</span></div> -->
-            </div>
-          </li>
+    <hr class="divider" />
 
-          <li class="education-item">
-            <div class="edu-left">
-              <div class="edu-institution">East West University</div>
-              <div class="edu-sub">MSc. in CSE- <span style="font-style: italic;">CGPA: 3.69/4.00</span><span class="edu-duration-inline">2022 — 2023</span></div>
-              <div class="edu-sub">BSc. in CSE- <span style="font-style: italic;">CGPA: 3.74/4.00</span><span class="edu-duration-inline">2015 — 2019</span></div>
-            </div>
-          </li>
+    <section id="project-details" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Project Details</span>
+          <h2 class="section-title">What each featured repository actually does</h2>
+        </div>
 
-          <!-- <li class="education-item">
-            <div class="edu-left">
-              <div class="edu-institution">Viqarunnisa Noon School &amp; College</div>
-              <div class="edu-sub">Higher Secondary Certificate- <span style="font-style: italic;">GPA: 5.00/5.00</span><span class="edu-duration-inline">2012 — 2014</span></div>
-              <div class="edu-sub"><span class="degree-nowrap">Secondary School Certificate- </span> <span style="font-style: italic;">GPA: 5.00/5.00</span><span class="edu-duration-inline">2002 — 2012</span></div>
+        <div class="detail-stack">
+          <article id="project-blood-network" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>Blood Network</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-public">Public</span>
+                  <span class="badge badge-status">Completed early full-stack · Aged PHP/MySQL</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              A blood-donation networking site for connecting donors and users, with donor/member/admin flows
+              backed by procedural PHP and MySQL. The original project description notes the lack of real-time
+              messaging — users contact each other manually. Treated here as early software-engineering work,
+              not a modern data-science showcase.
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>Donor, member, and administrator flows for blood-donation networking</li>
+                  <li>MySQL schema shipped as <code>Database/logintest.sql</code>; local setup via README</li>
+                  <li>Aged stack (last major activity 2019); README still documents default admin credentials for local demos — rotate before any public deploy</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>PHP, HTML, CSS, SQL / MySQL</p>
+              </div>
             </div>
-          </li> -->
-        </ul>
-      </div>
-      <div class="card animate-in">
-        <div class="card-icon">
-          <i class="fas fa-chalkboard-teacher"></i>
-        </div>
-        <h3>Teaching Experience</h3>
-        <ul class="education-list">
-          <li class="education-item">
-            <div class="edu-left">
-              <div class="edu-institution">Teaching Assistant, East West University<span class="edu-duration-inline">2017 — 2019</span></div>
-              <div class="edu-sub">Prepared course materials & graded assignments</div>
-              <div class="edu-sub">Conducted lab sessions & mentored students</div>
+            <div class="detail-actions">
+              <a class="btn btn-primary" href="https://github.com/NabilaShova/Blood-Network" target="_blank" rel="noopener noreferrer">View on GitHub</a>
             </div>
-          </li>
+            <p class="visibility-note">Public repository. No live demo URL is published; run locally from the README / SQL import steps.</p>
+          </article>
 
-          <li class="education-item">
-            <div class="edu-left">
-              <div class="edu-institution">Instructor, Junior Software Academy<span class="edu-duration-inline">2020 — 2026</span></div>
-              <div class="edu-sub">Conduct basic coding classes (C language) for children</div>
-              <div class="edu-sub">Arrange interactive coding lessons and contests</div>
+          <article id="project-fifa2" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>FIFA World Cup 2018</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-public">Public</span>
+                  <span class="badge badge-status">Completed learning project · Aged Laravel</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              Laravel project for FIFA World Cup 2018 with a sample MySQL database covering teams, players,
+              matches, and stadiums. Built as a CRUD / MVC learning exercise on an older Laravel stack —
+              useful early full-stack evidence, not analytics or ML work.
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>Standard Laravel layout with sample data in <code>fifa2.sql</code></li>
+                  <li>README setup: create a MySQL database named <code>fifa2</code>, then import the SQL dump</li>
+                  <li>Includes phpunit scaffold and Vue assets typical of the Laravel era used</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>PHP, Laravel (older), MySQL, Vue, HTML</p>
+              </div>
             </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section id="professional" class="section">
-    <h2 class="section-title">Professional Journey</h2>
-    <div class="card-grid">
-      <div class="card animate-in">
-        <div class="card-icon">
-          <i class="fas fa-code"></i>
+            <div class="detail-actions">
+              <a class="btn btn-primary" href="https://github.com/NabilaShova/fifa2" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+            <p class="visibility-note">Public repository. No live demo URL is published; local MySQL import is the documented path.</p>
+          </article>
+
+          <article id="project-dfps" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>Distributed File Processing System</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-private">Private</span>
+                  <span class="badge badge-status">Completed academic/engineering system</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              Coordinator splits CSV uploads into chunks; workers compute numeric column aggregates
+              (count, sum, min, max, missing, invalid). Job/task/result metadata lives in MariaDB Galera.
+              A Streamlit + Plotly dashboard covers overview, jobs, workers, and performance.
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>Modular Python packages: coordinator, worker, dashboard, common, database</li>
+                  <li>pytest suite and GitHub Actions CI (lint + test) with ruff</li>
+                  <li>Documented multi-node VM cluster runbook; no public one-click cloud demo yet</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>Python, Flask, pandas, NumPy, SQLAlchemy, PyMySQL, Streamlit, Plotly, MariaDB Galera, pytest, ruff, GitHub Actions</p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <a class="btn btn-ghost" href="https://github.com/NabilaShova/distributed-file-processing-system" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+            <p class="visibility-note">Private repository — GitHub link works for collaborators with access. No public live demo is published.</p>
+          </article>
+
+          <article id="project-skincare" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>SkinCare AI Agent</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-private">Private</span>
+                  <span class="badge badge-status">Completed deployed MVP</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              Multi-tenant Shopify beauty support agent with RAG knowledge retrieval, LangGraph intent routing,
+              product recommendations, embeddable chat widget, and an admin dashboard for conversations,
+              products, knowledge, and analytics. This is applied LLM/RAG engineering — not clinical healthcare ML.
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>FastAPI backend + Next.js 15 frontend with Docker Compose and Render Blueprint</li>
+                  <li>PostgreSQL + pgvector for embeddings; OpenAI + LangChain/LangGraph orchestration</li>
+                  <li>Shopify OAuth, catalog sync, and merchant-facing admin analytics</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>Python, FastAPI, PostgreSQL, pgvector, OpenAI, LangChain, LangGraph, Next.js, Tailwind, Docker, Render</p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <a class="btn btn-ghost" href="https://github.com/NabilaShova/SkinCare-AI-Agent" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+            <p class="visibility-note">
+              Private repository. A Render deployment is documented in the project README; a live demo link is omitted here
+              because the free-tier service was not confirmed reachable at redesign time (cold starts / spin-down).
+            </p>
+          </article>
+
+          <article id="project-friends" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>FRIENDS Merchandise BD</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-public">Public</span>
+                  <span class="badge badge-status">Completed MVP · Needs more testing</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              E-commerce storefront and admin for merchandise sales in Bangladesh, including products, orders,
+              coupons, COD/bKash checkout, and an admin analytics view (revenue, AOV, payment split, top products).
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>Next.js 15 App Router with Prisma + Neon PostgreSQL</li>
+                  <li>Shared server repository between storefront and admin</li>
+                  <li>Strong product/engineering README; Vitest/Playwright still listed as unfinished</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>TypeScript, Next.js, Prisma, PostgreSQL (Neon), Tailwind, Framer Motion, Docker, Vercel-oriented deploy docs</p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <a class="btn btn-primary" href="https://github.com/NabilaShova/FRIENDS-Merchandise-BD" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+            <p class="visibility-note">Public repository. No verified production homepage URL is attached on GitHub metadata.</p>
+          </article>
+
+          <article id="project-next-ventures" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>Next Ventures</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-public">Public</span>
+                  <span class="badge badge-status">Work in progress</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              Marketing site and admin shell for a fictional AI software company — products, demos, leads, and blog.
+              Admin analytics and lead tracking are present; the public chat endpoint is keyword-based and is not
+              presented here as a trained machine-learning model.
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>Localised Next.js 15 app with Prisma seed content</li>
+                  <li>Admin analytics client and lead capture flows</li>
+                  <li>Documented setup caveats around auth/payments configuration</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>TypeScript, Next.js, Prisma, PostgreSQL, optional Clerk/Stripe/Sanity/Redis, Vercel-oriented config</p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <a class="btn btn-primary" href="https://github.com/NabilaShova/Next-Ventures" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+            <p class="visibility-note">Public repository. Live production URL not verified for this redesign.</p>
+          </article>
         </div>
-        <h3>Development Expertise</h3>
-        <ul>
-          <li>Software Engineer with 7+ years of experience at <a href="https://research.samsung.com/srbd" style="text-decoration: none; font-style: italic;" target="_blank">Samsung Electronics</a>, delivering scalable and innovative SW solutions</li>
-          <li>Expert in Machine Learning, Data Analytics, and Full-Stack Development with strong problem-solving skills</li>
-          <!-- <li>Full-stack developer with strong analytical and problem-solving skills</li> -->
-           <li>Designed and developed advanced web applications using Laravel, CodeIgniter, PHP, JavaScript, and MySQL</li>
-          <li>Skilled in building prototypes with optimized database and UI design, ensuring cost-effective and efficient solutions</li>
-          <li>Applied ML models for data analysis and developed intuitive graphical interfaces for effective data visualization</li>
-          <li>Enhanced system performance and security through CI/CD integration, XSS mitigation, and resolution of critical issues</li>
-        </ul>
-      </div>
-      <div class="card animate-in">
-        <div class="card-icon">
-          <i class="fas fa-award"></i>
-        </div>
-        <h3>Innovation & Leadership</h3>
-        <ul>
-          <li>Passionate about Innovation and creating intelligent, data-driven solutions</li>
-          <li>Developed automated solutions to streamline critical task management process</li>
-          <li>Led a cross-functional team to design and deliver innovative SW solutions within tight deadlines</li>
-          <li>Proven ability to adapt and thrive in fast-paced, dynamic IT industry</li>
-          <li>Strong presentation and communication skills, developed as a Teaching Assistant &amp; Project Coordinator</li> 
-          <li>Skilled in leading teams, managing projects, and driving organizational success</li>        
-        </ul>
-      </div>
       </div>
     </section>
 
-  <!-- Technical Skills & Problem Solving Profile -->
-  <section id="skills" class="section">
-    <h2 class="section-title">Technical Skills</h2>
-    <div class="card-grid">
-      <div class="card animate-in">
-        <div class="card-icon"><i class="fas fa-language"></i></div>
-        <h3>Programming Languages</h3>
-        <div class="skill-badges">
-          <span class="skill-badge">Python</span>
-          <span class="skill-badge">R</span>
-          <span class="skill-badge">PHP</span>
-          <span class="skill-badge">JavaScript</span>
-          <span class="skill-badge">AJAX</span>
-          <span class="skill-badge">jQuery</span>
-          <span class="skill-badge">HTML</span>
-          <span class="skill-badge">CSS</span>
-          <span class="skill-badge">C++</span>          
-        </div>
-      </div>
+    <hr class="divider" />
 
-      <div class="card animate-in">
-        <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
-        <h3>Web Development</h3>
-        <div class="skill-badges">
-          <span class="skill-badge">Laravel (MVC)</span>
-          <span class="skill-badge">CodeIgniter</span>
-          <span class="skill-badge">WordPress</span>
-          <span class="skill-badge">MySQL</span>
-          <span class="skill-badge">MongoDB</span>
-          <span class="skill-badge">Git / GitHub</span>
-          <span class="skill-badge">Agile</span>
-          <span class="skill-badge">Scrum</span>
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-label">Research</span>
+          <h2 class="section-title">Interests in progress — not completed portfolio projects</h2>
+          <p class="section-copy">
+            These themes guide MSc coursework and future work. They are proposed or ongoing interests only.
+          </p>
         </div>
-      </div>
 
-      <div class="card animate-in">
-        <div class="card-icon"><i class="fas fa-database"></i></div>
-        <h3>Data Analytics & Visualization</h3>
-        <div class="skill-badges">
-          <span class="skill-badge">SQL</span>
-          <span class="skill-badge">Database Admin</span>
-          <span class="skill-badge">Power BI</span>
-          <span class="skill-badge">Tableau</span>
-          <span class="skill-badge">Pandas</span>
-          <span class="skill-badge">NumPy</span>
-          <span class="skill-badge">Matplotlib</span>
-          <span class="skill-badge">Seaborn</span>
+        <div class="research-list reveal">
+          <article class="research-item">
+            <span class="tag">Ongoing</span>
+            <div>
+              <h3>Analytics engineering for operational data</h3>
+              <p>
+                Extending distributed processing and dashboard patterns toward clearer experiment tracking,
+                reproducible pipelines, and recruiter-facing demos of aggregation systems.
+              </p>
+            </div>
+          </article>
+          <article class="research-item">
+            <span class="tag">Proposed</span>
+            <div>
+              <h3>Applied retrieval systems &amp; evaluation</h3>
+              <p>
+                Exploring how RAG agents can be measured for groundedness, safety, and recommendation quality —
+                building on SkinCare AI Agent patterns without claiming finished research results.
+              </p>
+            </div>
+          </article>
+          <article class="research-item">
+            <span class="tag">Proposed</span>
+            <div>
+              <h3>MSc Data Science thesis direction</h3>
+              <p>
+                Thesis topic selection is in progress as part of the South East Technological University MSc.
+                Specific claims, datasets, or model metrics will be published only after verification.
+              </p>
+            </div>
+          </article>
         </div>
-      </div>
-
-      <div class="card animate-in">
-        <div class="card-icon"><i class="fas fa-robot"></i></div>
-        <h3>AI & Machine Learning</h3>
-        <div class="skill-badges">
-          <span class="skill-badge">TensorFlow</span>
-          <span class="skill-badge">Scikit-learn</span>
-          <span class="skill-badge">Explainable AI (SHAP, LIME)</span>
-          <span class="skill-badge">Feature Engineering</span>
-          <span class="skill-badge">Model Interpretability</span>
-        </div>
-      </div>
-
-      <div class="card animate-in">
-        <div class="card-icon"><i class="fas fa-cogs"></i></div>
-        <h3>Others</h3>
-        <div class="skill-badges">
-          <span class="skill-badge">Linux</span>
-          <span class="skill-badge">Docker (Basic)</span>
-          <span class="skill-badge">Kubernetes</span>
-          <span class="skill-badge">Microsoft Office</span>
-        </div>
-      </div>
-      <div class="card animate-in">
-        <div class="card-icon"><i class="fas fa-medal"></i></div>
-        <h3>Competitive Programming</h3>
-        <ul>
-          <li>Solved 300+ problems across platforms.</li>
-          <li>LeetCode: <a href="https://leetcode.com/u/shova231/" target="_blank" style="color: #1a327e; text-decoration: none; font-style: italic; font-weight: bold;">shova231</a></li>
-          <li>HackerRank: <a href="https://www.hackerrank.com/profile/nabilashova" target="_blank" style="color: #1a327e; text-decoration: none; font-style: italic; font-weight: bold;">nabilashova</a></li>
-          <li>UVA Online Judge: <a href="https://uhunt.onlinejudge.org/id/697793" target="_blank" style="color: #1a327e; text-decoration: none; font-style: italic; font-weight: bold;">Nabila Shova</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Certificates Section -->
-  <section id="certificates" class="section">
-    <h2 class="section-title">Certificates & Achievements</h2>
-    <div class="slider-container">
-      <div class="slider" id="certSlider">
-        <button class="slider-btn prev" onclick="manualSlide('cert', -1)"><i class="fas fa-chevron-left"></i></button>
-        <button class="slider-btn next" onclick="manualSlide('cert', 1)"><i class="fas fa-chevron-right"></i></button>
-        <div class="slider-track">
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/certificates/bsc_scholarship.jpg" alt="Certificate 1">
-                <div class="slide-caption">Merit Scholarship Certificate</div>
-              </div>
-              <div class="slide-desc">Awarded 100% Merit Scholarship for outstanding academic performance during BSc program.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/certificates/jsa.jpg" alt="Certificate 2">
-                <div class="slide-caption">Certificate of Appreciation</div>
-              </div>
-              <div class="slide-desc">Received a Certificate of Appreciation for volunteer work in providing basic IT training to Junior SW Academy participants.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/certificates/copc_certificate.jpg" alt="Certificate 3">
-                <div class="slide-caption">COPC Certificate</div>
-              </div>
-              <div class="slide-desc">Awarded a certificate for securing 4th place in the “War of Beginner and Intermediate Programmers” coding contest.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/certificates/reactjs.jpeg" alt="Certificate 4">
-                <div class="slide-caption">React.js Training</div>
-              </div>
-              <div class="slide-desc">Hands-on course on modern React patterns and hooks for building web UIs.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/certificates/js.jpeg" alt="Certificate 5">
-                <div class="slide-caption">JavaScript Mastery</div>
-              </div>
-              <div class="slide-desc">Advanced JavaScript training covering ES6+, asynchronous programming, and tooling.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/certificates/pm.jpeg" alt="Certificate 6">
-                <div class="slide-caption">Project Management</div>
-              </div>
-              <div class="slide-desc">Project management fundamentals with practical frameworks for delivery and team leadership.</div>
-            </div>
-          </div>
-        </div>
-        <div class="slider-nav">
-          <button class="slider-dot active" onclick="currentSlide(1, 'cert')"></button>
-          <button class="slider-dot" onclick="currentSlide(2, 'cert')"></button>
-          <button class="slider-dot" onclick="currentSlide(3, 'cert')"></button>
-          <button class="slider-dot" onclick="currentSlide(4, 'cert')"></button>
-          <button class="slider-dot" onclick="currentSlide(5, 'cert')"></button>
-          <button class="slider-dot" onclick="currentSlide(6, 'cert')"></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Awards Section -->
-  <!-- removed old technical skills block (replaced with expanded section before Certificates) -->
-  <section id="awards" class="section">
-    <h2 class="section-title">Awards & Recognition</h2>
-    <div class="slider-container">
-      <div class="slider" id="awardSlider">
-        <button class="slider-btn prev" onclick="manualSlide('award', -1)"><i class="fas fa-chevron-left"></i></button>
-        <button class="slider-btn next" onclick="manualSlide('award', 1)"><i class="fas fa-chevron-right"></i></button>
-        <div class="slider-track">
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/awards/icon1.jpg" alt="Award 1">
-                <div class="slide-caption">Icon Award 2020</div>
-              </div>
-              <div class="slide-desc">Received Icon Award for Human Resource Management System automation during September ~ December 2020.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/awards/icon2.jpg" alt="Award 2">
-                <div class="slide-caption">Icon Award 2024</div>
-              </div>
-              <div class="slide-desc">Received Icon Award for system performance optimization with better security and advanced features.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/awards/excellence.jpg" alt="Award 3">
-                <div class="slide-caption">Excellence Award 2024</div>
-              </div>
-              <div class="slide-desc">Recognized with Excellence Award for exceptional performance and contributions to the company from July ~ December 2024.</div>
-            </div>
-          </div>
-        </div>
-        <div class="slider-nav">
-          <button class="slider-dot active" onclick="currentSlide(1, 'award')"></button>
-          <button class="slider-dot" onclick="currentSlide(2, 'award')"></button>
-          <button class="slider-dot" onclick="currentSlide(3, 'award')"></button>
-        </div>
-      </div>
+        <p class="research-disclaimer reveal">
+          Concept mockups such as Airport Analytics, Healthcare ML, or Autism Detection are intentionally not shown —
+          no matching repositories exist on this GitHub account.
+        </p>
       </div>
     </section>
 
-  <!-- Extra Curricular & Volunteer Activities Section -->
-  <section id="activities" class="section">
-    <h2 class="section-title">Extra Curricular & Volunteer Activities</h2>
-    <div class="card-grid">
-      <div class="card animate-in">
-        <div class="card-icon">
-          <i class="fas fa-users"></i>
-        </div>
-        <h3>Extra Curricular Activities</h3>
-        <ul>
-          <li>Senior Executive, <a href = "https://clubs.ewubd.edu/ewucopc" style="text-decoration: none; font-style: italic;" target="_blank">Programming Club</a>  — led study groups, training camps and coding contests</li>
-          <li>Member, <a href = "https://clubs.ewubd.edu/sportsclub" style="text-decoration: none; font-style: italic;" target="_blank">Sports Club</a> — Active Badminton Player </li>          
-          <li>Coordinator, <a href = "https://clubs.ewubd.edu/ecpa" style="text-decoration: none; font-style: italic;" target="_blank">Arts Club [Dance Floor]</a> — Performed classical &amp; freestyle dance in multiple cultural events</li>
-        </ul>
-      </div>
+    <hr class="divider" />
 
-      <div class="card animate-in">
-        <div class="card-icon">
-          <i class="fas fa-hands-helping"></i>
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="section-label">Contact</span>
+            <h2 class="section-title">Let’s connect</h2>
+            <p class="section-copy">
+              Open to data science, analytics engineering, and applied AI conversations.
+              Prefer GitHub or LinkedIn for first contact.
+            </p>
+            <div class="cta-row" style="margin-top:1.5rem">
+              <a class="btn btn-primary" href="assets/Nabila%20Bilkis%20Shova_CV.pdf" download>Download CV</a>
+              <a class="btn btn-ghost" href="https://github.com/NabilaShova" target="_blank" rel="noopener noreferrer">GitHub profile</a>
+            </div>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="https://github.com/NabilaShova" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>GitHub</strong>
+                <span>github.com/NabilaShova</span>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/nabila-b-shova" target="_blank" rel="noopener noreferrer">
+              <div>
+                <strong>LinkedIn</strong>
+                <span>linkedin.com/in/nabila-b-shova</span>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="contact-link" href="mailto:shovanabila@gmail.com">
+              <div>
+                <strong>Email</strong>
+                <span>shovanabila@gmail.com</span>
+              </div>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
-        <h3>Volunteer Work</h3>
-        <ul>
-          <li>Member, Blood Donation Camp — engaged in awareness and donation activities</li>
-          <li>Volunteer, Women's Tech Workshops and Hackathon</li>
-          <li>Organizer, <a href="https://research.samsung.com/news/Enabling-Underprivileged-Children-through-IT-Education-at-Samsung-R-D-Institute-Bangladesh" style="text-decoration: none; font-style: italic;" target="_blank">Junior Software Academy</a> — CSR initiative to deliver basic IT education to underprivileged students</li>
-        </ul>
       </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Nabila Shova. Built for GitHub Pages.</p>
+      <p>Featured projects reflect existing repositories only.</p>
     </div>
-  </section>
+  </footer>
 
-  <!-- Activities Photos Slider (below activities section) -->
-  <section id="activities-photos" class="section">
-    <h2 class="section-title">Activities Photos</h2>
-    <div class="slider-container">
-      <div class="slider" id="activitiesSlider">
-        <button class="slider-btn prev" onclick="manualSlide('activities', -1)"><i class="fas fa-chevron-left"></i></button>
-        <button class="slider-btn next" onclick="manualSlide('activities', 1)"><i class="fas fa-chevron-right"></i></button>
-        <div class="slider-track">
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/activities/jsa_1.jpg" alt="Activity 1">
-                <div class="slide-caption">Junior Software Academy</div>
-              </div>
-              <div class="slide-desc">Led the organization and presentation of Junior SW Academy, a CSR initiative to provide basic IT training to underprivileged students.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/activities/jsa_3.jpg" alt="Activity 3">
-                <div class="slide-caption">Event Coordinator</div>
-              </div>
-              <div class="slide-desc">Coordinated and hosted the opening and closing ceremonies of multiple events</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/activities/jsa_4.jpg" alt="Activity 4">
-                <div class="slide-caption">Course Instructor</div>
-              </div>
-              <div class="slide-desc">Conducted basic coding classes (C language) for underprivileged students as part of CSR initiatives.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/activities/long service.jpeg" alt="Activity 2">
-                <div class="slide-caption">Long Service Award</div>
-              </div>
-              <div class="slide-desc">Received the Long Service Award for 5 amazing years at Samsung, recognizing a journey of learning, innovation, and collaborative achievements.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/activities/executive.JPG" alt="Activity 4">
-                <div class="slide-caption">Executive Award</div>
-              </div>
-              <div class="slide-desc">Honored with the Executive Award for excellence in planning and managing multiple workshop events. </div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/activities/ecpa_1.jpg" alt="Activity 4">
-                <div class="slide-caption">Intra-ECPA Champion Award</div>
-              </div>
-              <div class="slide-desc">Received award as the Champion in the Intra-ECPA Dance Competition, showcasing collaboration and collective performance skills, Club for Performing Arts.</div>
-            </div>
-          </div>
-          <div class="slider-item">
-            <div class="slide-content">
-              <div class="slide-image">
-                <img src="assets/activities/ecpa_2.jpg" alt="Activity 4">
-                <div class="slide-caption">Intra-ECPA Dance Competition</div>
-              </div>
-              <div class="slide-desc">Performed in a team freestyle dance, showcasing an award-winning performance through collective creativity and coordination.</div>
-            </div>
-          </div>
-        </div>
-        <div class="slider-nav">
-          <button class="slider-dot active" onclick="currentSlide(1, 'activities')"></button>
-          <button class="slider-dot" onclick="currentSlide(2, 'activities')"></button>
-          <button class="slider-dot" onclick="currentSlide(3, 'activities')"></button>
-          <button class="slider-dot" onclick="currentSlide(4, 'activities')"></button>
-          <button class="slider-dot" onclick="currentSlide(5, 'activities')"></button>
-          <button class="slider-dot" onclick="currentSlide(6, 'activities')"></button>
-          <button class="slider-dot" onclick="currentSlide(7, 'activities')"></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section id="contact" class="section">
-    <div class="contact-compact" style="flex-direction:column; align-items:flex-start; gap:12px; padding:22px;">
-      <h3 style="margin:0; color:white; font-size:1.25rem;">Let's Connect!</h3>
-      <div style="display:flex; gap:18px; align-items:center; width:100%; justify-content:space-between;">
-        <div style="display:flex; gap:18px; align-items:center;">
-          <div class="contact-links" style="display:flex; gap:10px;">
-            <a class="contact-link" href="mailto:shovanabila@gmail.com" aria-label="Email">
-              <i class="fas fa-envelope"></i>
-            </a>
-            <a class="contact-link" href="tel:+353 87 003 6531" aria-label="Phone">
-              <i class="fas fa-phone"></i>
-            </a>
-            <a class="contact-link" href="https://www.linkedin.com/in/nabila-b-shova" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <i class="fab fa-linkedin"></i>
-            </a>
-            <a class="contact-link" href="https://www.facebook.com/nabila.shova" target="_blank" rel="noopener" aria-label="Facebook">
-              <i class="fab fa-facebook-f"></i>
-            </a>
-            <a class="contact-link" href="https://www.instagram.com/nb.shova" target="_blank" rel="noopener" aria-label="Instagram">
-              <i class="fab fa-instagram"></i>
-            </a>
-          </div>
-        </div>
-        <div style="display:flex; align-items:center;">
-          <a class="btn btn-secondary btn-small" href="assets/Nabila Bilkis Shova_CV.pdf" download aria-label="Download CV" style="display:inline-flex; align-items:center; gap:8px;">
-            <i class="fas fa-download"></i>
-            Download CV
-          </a>
-        </div>
-      </div>
-      <form class="connect-form" onsubmit="submitContactForm(event)">
-        <div class="form-row">
-          <input id="name" type="text" placeholder="Your name" required />
-          <input id="email" type="email" placeholder="Your email" required />
-        </div>
-        <input id="subject" type="text" placeholder="Subject" />
-        <textarea id="message" placeholder="Message" required></textarea>
-        <div style="display:flex; justify-content:flex-end;">
-          <button type="submit" class="btn btn-primary btn-small">Send Message</button>
-        </div>
-      </form>
-    </div>
-  </section>
-  </div>
-
-  <script>
-    // Smooth scrolling for navigation links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      });
-    });
-
-    // Slider functionality
-    let currentCertSlide = 1;
-    let currentAwardSlide = 1;
-    let currentActivitiesSlide = 1;
-
-    function currentSlide(n, type) {
-      const slider = document.getElementById(type + 'Slider');
-      if (!slider) return; // guard
-      const track = slider.querySelector('.slider-track');
-      const dots = slider.querySelectorAll('.slider-dot');
-
-      if (type === 'cert') {
-        currentCertSlide = n;
-      } else if (type === 'award') {
-        currentAwardSlide = n;
-      } else if (type === 'activities') {
-        currentActivitiesSlide = n;
-      }
-
-      track.style.transform = `translateX(-${(n-1) * 100}%)`;
-
-      dots.forEach(dot => dot.classList.remove('active'));
-      if (dots[n-1]) dots[n-1].classList.add('active');
-    }
-
-    // Auto-slide functionality (supports cert, award, activities)
-  const slideIntervals = {};
-  function autoSlide(type, totalSlides, intervalMs = 5000) {
-      // clear existing interval if any
-      if (slideIntervals[type]) clearInterval(slideIntervals[type]);
-      slideIntervals[type] = setInterval(() => {
-        if (type === 'cert') {
-          currentCertSlide = currentCertSlide >= totalSlides ? 1 : currentCertSlide + 1;
-          currentSlide(currentCertSlide, 'cert');
-        } else if (type === 'award') {
-          currentAwardSlide = currentAwardSlide >= totalSlides ? 1 : currentAwardSlide + 1;
-          currentSlide(currentAwardSlide, 'award');
-        } else if (type === 'activities') {
-          currentActivitiesSlide = currentActivitiesSlide >= totalSlides ? 1 : currentActivitiesSlide + 1;
-          currentSlide(currentActivitiesSlide, 'activities');
-        }
-      }, intervalMs);
-    }
-
-    // Manual controls: move by delta (-1 or +1) and reset auto timer
-    function manualSlide(type, delta) {
-      if (type === 'cert') {
-        const total = 6;
-        currentCertSlide = ((currentCertSlide - 1 + delta + total) % total) + 1;
-        currentSlide(currentCertSlide, 'cert');
-        autoSlide('cert', total); // reset timer
-      } else if (type === 'award') {
-        const total = 3;
-        currentAwardSlide = ((currentAwardSlide - 1 + delta + total) % total) + 1;
-        currentSlide(currentAwardSlide, 'award');
-        autoSlide('award', total);
-      } else if (type === 'activities') {
-        const total = 7;
-        currentActivitiesSlide = ((currentActivitiesSlide - 1 + delta + total) % total) + 1;
-        currentSlide(currentActivitiesSlide, 'activities');
-        autoSlide('activities', total);
-      }
-    }
-
-  // Start auto-sliding with 6s interval
-  autoSlide('cert', 6, 8000);
-  autoSlide('award', 3, 8000);
-  autoSlide('activities', 7, 8000);
-
-    // Intersection Observer for animations
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate-in');
-        }
-      });
-    }, observerOptions);
-
-    // Observe all cards
-    document.querySelectorAll('.card').forEach(card => {
-      observer.observe(card);
-    });
-
-    // Sidebar navigation functionality
-    const navToggle = document.getElementById('navToggle');
-    const sidebar = document.getElementById('sidebar');
-    const navOverlay = document.getElementById('navOverlay');
-    const mainContent = document.getElementById('mainContent');
-
-    function toggleSidebar() {
-      sidebar.classList.toggle('active');
-      
-      // On desktop (769px+), shift main content instead of showing overlay
-      if (window.innerWidth >= 769) {
-        mainContent.classList.toggle('sidebar-open');
-      } else {
-        // On mobile, use overlay
-        navOverlay.classList.toggle('active');
-      }
-    }
-
-    function closeSidebar() {
-      sidebar.classList.remove('active');
-      navOverlay.classList.remove('active');
-      mainContent.classList.remove('sidebar-open');
-    }
-
-    navToggle.addEventListener('click', toggleSidebar);
-    navOverlay.addEventListener('click', closeSidebar);
-
-    // Close sidebar when clicking on navigation items (mobile only)
-    document.querySelectorAll('.sidebar-item').forEach(item => {
-      item.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-          closeSidebar();
-        }
-      });
-    });
-
-    // Handle window resize
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 769) {
-        navOverlay.classList.remove('active');
-        // Don't automatically close sidebar on desktop
-      } else {
-        mainContent.classList.remove('sidebar-open');
-        // Close sidebar on mobile resize if it's open
-        if (sidebar.classList.contains('active')) {
-          closeSidebar();
-        }
-      }
-    });
-
-    // Download CV function
-    function downloadCV() {
-      const link = document.createElement('a');
-      link.href = 'assets/Nabila Bilkis Shova_CV.pdf';
-      link.download = 'Nabila Bilkis Shova - CV.pdf';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    // Active section tracking
-    function updateActiveNav() {
-      const sections = document.querySelectorAll('section[id]');
-      const navLinks = document.querySelectorAll('.sidebar-item');
-      
-      let current = '';
-      
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= (sectionTop - 200)) {
-          current = section.getAttribute('id');
-        }
-      });
-      
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === '#' + current) {
-          link.classList.add('active');
-        }
-      });
-    }
-
-    // Update active nav on scroll
-    window.addEventListener('scroll', updateActiveNav);
-    
-    // Set initial active state
-    document.addEventListener('DOMContentLoaded', () => {
-      updateActiveNav();
-      // Initialize sliders to first slide so dots and tracks are synced
-      currentSlide(1, 'cert');
-      currentSlide(1, 'award');
-      currentSlide(1, 'activities');
-    });
-
-    // Copy email helper
-    function copyEmail(email) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(() => {
-          alert('Email copied to clipboard: ' + email);
-        });
-      } else {
-        const el = document.createElement('textarea');
-        el.value = email;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand('copy');
-        document.body.removeChild(el);
-        alert('Email copied to clipboard: ' + email);
-      }
-    }
-
-    // Simple contact form submit handler - opens mail client with prefilled content
-    function submitContactForm(e) {
-      e.preventDefault();
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const subject = document.getElementById('subject').value.trim() || 'Contact from portfolio';
-      const message = document.getElementById('message').value.trim();
-
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-      const mailto = `mailto:shovanabila@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-      window.location.href = mailto;
-    }
-  </script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
