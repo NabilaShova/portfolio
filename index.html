@@ -162,6 +162,8 @@
             <h3>Engineering &amp; Delivery</h3>
             <p>Services, UIs, containers, and CI used across featured repos</p>
             <ul class="skill-list">
+              <li>PHP</li>
+              <li>Laravel</li>
               <li>Flask</li>
               <li>Next.js</li>
               <li>TypeScript</li>
@@ -196,6 +198,49 @@
         </div>
 
         <div class="project-grid reveal">
+          <a class="project-card" href="#project-blood-network">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z" />
+                  <path d="M12 11.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-public">Public</span>
+                <span class="badge badge-status">Completed · Aged stack</span>
+              </div>
+            </div>
+            <h3>Blood Network</h3>
+            <p>Early PHP blood-donation network connecting donors and users, with member and admin flows. Contact is manual — no real-time messaging.</p>
+            <div class="card-tech">
+              <span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span>
+            </div>
+            <span class="card-cta">View project details →</span>
+          </a>
+
+          <a class="project-card" href="#project-fifa2">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 3c2.2 2.4 3.5 5.5 3.5 9S14.2 18.6 12 21c-2.2-2.4-3.5-5.5-3.5-9S9.8 5.4 12 3z" />
+                  <path d="M3.5 9.5h17M3.5 14.5h17" />
+                </svg>
+              </div>
+              <div class="badge-row">
+                <span class="badge badge-public">Public</span>
+                <span class="badge badge-status">Completed · Aged Laravel</span>
+              </div>
+            </div>
+            <h3>FIFA World Cup 2018</h3>
+            <p>Laravel learning project around the 2018 World Cup with a sample MySQL database for teams, players, matches, and stadiums.</p>
+            <div class="card-tech">
+              <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Vue</span>
+            </div>
+            <span class="card-cta">View project details →</span>
+          </a>
+
           <a class="project-card" href="#project-dfps">
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
@@ -298,6 +343,77 @@
         </div>
 
         <div class="detail-stack">
+          <article id="project-blood-network" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>Blood Network</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-public">Public</span>
+                  <span class="badge badge-status">Completed early full-stack · Aged PHP/MySQL</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              A blood-donation networking site for connecting donors and users, with donor/member/admin flows
+              backed by procedural PHP and MySQL. The original project description notes the lack of real-time
+              messaging — users contact each other manually. Treated here as early software-engineering work,
+              not a modern data-science showcase.
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>Donor, member, and administrator flows for blood-donation networking</li>
+                  <li>MySQL schema shipped as <code>Database/logintest.sql</code>; local setup via README</li>
+                  <li>Aged stack (last major activity 2019); README still documents default admin credentials for local demos — rotate before any public deploy</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>PHP, HTML, CSS, SQL / MySQL</p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <a class="btn btn-primary" href="https://github.com/NabilaShova/Blood-Network" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+            <p class="visibility-note">Public repository. No live demo URL is published; run locally from the README / SQL import steps.</p>
+          </article>
+
+          <article id="project-fifa2" class="detail-panel reveal">
+            <header>
+              <div>
+                <h3>FIFA World Cup 2018</h3>
+                <div class="badge-row" style="margin-top:0.55rem">
+                  <span class="badge badge-public">Public</span>
+                  <span class="badge badge-status">Completed learning project · Aged Laravel</span>
+                </div>
+              </div>
+            </header>
+            <p class="lede">
+              Laravel project for FIFA World Cup 2018 with a sample MySQL database covering teams, players,
+              matches, and stadiums. Built as a CRUD / MVC learning exercise on an older Laravel stack —
+              useful early full-stack evidence, not analytics or ML work.
+            </p>
+            <div class="detail-grid">
+              <div>
+                <h4>Highlights</h4>
+                <ul>
+                  <li>Standard Laravel layout with sample data in <code>fifa2.sql</code></li>
+                  <li>README setup: create a MySQL database named <code>fifa2</code>, then import the SQL dump</li>
+                  <li>Includes phpunit scaffold and Vue assets typical of the Laravel era used</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Stack</h4>
+                <p>PHP, Laravel (older), MySQL, Vue, HTML</p>
+              </div>
+            </div>
+            <div class="detail-actions">
+              <a class="btn btn-primary" href="https://github.com/NabilaShova/fifa2" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+            <p class="visibility-note">Public repository. No live demo URL is published; local MySQL import is the documented path.</p>
+          </article>
+
           <article id="project-dfps" class="detail-panel reveal">
             <header>
               <div>
